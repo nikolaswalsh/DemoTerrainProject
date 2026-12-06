@@ -1,0 +1,11 @@
+{
+  "name": "demo-terrain-project",
+  "version": "0.1.0",
+  "dependencies": [
+    "glfw3",
+    "glad",
+    "glm",
+    "stb"
+  ],
+  "builtin-baseline": "fc480a994707ac103861b3628c9fcd26b1cf8c81"
+}
