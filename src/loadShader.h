@@ -1,1 +1,0 @@
-unsigned int loadShaders(const char* vertexFilePath, const char* fragmentFilePath);

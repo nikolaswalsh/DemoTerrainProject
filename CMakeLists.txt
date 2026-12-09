@@ -12,7 +12,7 @@ find_package(glm CONFIG REQUIRED)
 find_path(STB_INCLUDE_DIRS "stb_image.h")
 
 file(GLOB SOURCES src/*.cpp)
-add_executable(DemoTerrainProject ${SOURCES} "src/loadShader.cpp")
+add_executable(DemoTerrainProject ${SOURCES} "src/Shader.cpp")
 target_include_directories(DemoTerrainProject PRIVATE ${STB_INCLUDE_DIRS})
 target_link_libraries(DemoTerrainProject PRIVATE glfw glad::glad glm::glm)
 
