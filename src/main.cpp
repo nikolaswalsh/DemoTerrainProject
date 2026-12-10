@@ -90,49 +90,103 @@ int main() {
 	//	1, 2, 3    // second triangle
 	//};
 
-	float vertices[] = {
-	-0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-	 0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
-	 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-	 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-	-0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-	-0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
+	int vertsInSqaure = 30;
+	int vertsInRow = 300;
+	int numColumns = 10;
+	float vertices[3000] = {};
 
-	-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-	 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-	 0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-	 0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-	-0.5f,  0.5f,  0.5f,  0.0f, 1.0f,
-	-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+	for (int j = 0; j < numColumns; j++) {
+		for (int i = 0; i < vertsInRow; i += 30) {
+			// Square vertices
+			// First Triangle
+			vertices[i + (j * vertsInRow)] = -0.5f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 1 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 2 + (j * vertsInRow)] = -0.5f + j * 0.1f;
 
-	-0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-	-0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-	-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-	-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-	-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-	-0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+			vertices[i + 3 + (j * vertsInRow)] = 0.0f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 4 + (j * vertsInRow)] = 0.0f + j * 0.1f;
 
-	 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-	 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-	 0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-	 0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-	 0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-	 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+			vertices[i + 5 + (j * vertsInRow)] = -0.4f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 6 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 7 + (j * vertsInRow)] = -0.5f + j * 0.1f;
 
-	-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-	 0.5f, -0.5f, -0.5f,  1.0f, 1.0f,
-	 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-	 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-	-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-	-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+			vertices[i + 8 + (j * vertsInRow)] = 0.1f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 9 + (j * vertsInRow)] = 0.0f + j * 0.1f;
 
-	-0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-	 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-	 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-	 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-	-0.5f,  0.5f,  0.5f,  0.0f, 0.0f,
-	-0.5f,  0.5f, -0.5f,  0.0f, 1.0f
-	};
+			vertices[i + 10 + (j * vertsInRow)] = -0.5f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 11 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 12 + (j * vertsInRow)] = -0.4f + j * 0.1f;
+
+			vertices[i + 13 + (j * vertsInRow)] = 0.0f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 14 + (j * vertsInRow)] = 0.1f + j * 0.1f;
+
+			// Second Triangle
+			vertices[i + 15 + (j * vertsInRow)] = -0.5f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 16 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 17 + (j * vertsInRow)] = -0.4f + j * 0.1f;
+
+			vertices[i + 18 + (j * vertsInRow)] = 0.0f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 19 + (j * vertsInRow)] = 0.1f + j * 0.1f;
+
+			vertices[i + 20 + (j * vertsInRow)] = -0.4f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 21 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 22 + (j * vertsInRow)] = -0.5f + j * 0.1f;
+
+			vertices[i + 23 + (j * vertsInRow)] = 0.1f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 24 + (j * vertsInRow)] = 0.0f + j * 0.1f;
+
+			vertices[i + 25 + (j * vertsInRow)] = -0.4f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 26 + (j * vertsInRow)] = 0.0f;
+			vertices[i + 27 + (j * vertsInRow)] = -0.4f + j * 0.1f;
+
+			vertices[i + 28 + (j * vertsInRow)] = 0.1f + (i / vertsInSqaure) * 0.1f;
+			vertices[i + 29 + (j * vertsInRow)] = 0.1f + j * 0.1f;
+		}
+	}
+
+	//float vertices[] = {
+	//-0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
+	// 0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
+	// 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
+	// 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
+	//-0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
+	//-0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
+
+	//-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+	// 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
+	// 0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
+	// 0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
+	//-0.5f,  0.5f,  0.5f,  0.0f, 1.0f,
+	//-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+
+	//-0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+	//-0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
+	//-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+	//-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+	//-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+	//-0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+
+	// 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+	// 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
+	// 0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+	// 0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+	// 0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+	// 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+
+	//-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+	// 0.5f, -0.5f, -0.5f,  1.0f, 1.0f,
+	// 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
+	// 0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
+	//-0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+	//-0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+
+	//-0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
+	// 0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
+	// 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+	// 0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+	//-0.5f,  0.5f,  0.5f,  0.0f, 0.0f,
+	//-0.5f,  0.5f, -0.5f,  0.0f, 1.0f
+	//};
 
 	unsigned int VBO;
 	glGenBuffers(1, &VBO);
@@ -172,7 +226,7 @@ int main() {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		// For wireframe mode, uncomment the following line
-		//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 		glActiveTexture(GL_TEXTURE0);
 		glBindTexture(GL_TEXTURE_2D, texture);
@@ -183,7 +237,7 @@ int main() {
 		glm::mat4 model = glm::mat4(1.0f);
 		glm::mat4 view = glm::mat4(1.0f);
 		glm::mat4 projection = glm::mat4(1.0f);
-		model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
+		model = glm::rotate(model, glm::radians(45.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 		view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
 		projection = glm::perspective(glm::radians(45.0f), 1280.0f / 720.0f, 0.1f, 100.0f);
 		int modelLoc = glGetUniformLocation(shader.shaderProgram, "model");
@@ -195,7 +249,7 @@ int main() {
 		
 		//glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 		glBindVertexArray(VAO);
-		glDrawArrays(GL_TRIANGLES, 0, 36);
+		glDrawArrays(GL_TRIANGLES, 0, 600);
 
 		// Swap front and back buffers to display on window
 		glfwSwapBuffers(window);
